@@ -10,6 +10,10 @@
 - [Spring Security 최적화](https://github.com/develup-psy/musinsa_server/wiki/Spring-Security-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ## 트러블 슈팅
+- [Dial I/O Timeout 원인 분석 및 문제 해결 ](https://github.com/develup-psy/musinsa_server/wiki/Dial-I-O-Timeout-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
+- [커넥션 수신 실패 원인 분석 및 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/Connection-%EC%88%98%EC%8B%A0-%EC%8B%A4%ED%8C%A8-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
+- [부하 분산 환경에서의 Failover 처리](https://github.com/develup-psy/musinsa_server/wiki/%EB%B6%80%ED%95%98%EB%B6%84%EC%82%B0-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98-FailOver-%EC%B2%98%EB%A6%AC)
+
 
 ## 기타
 
