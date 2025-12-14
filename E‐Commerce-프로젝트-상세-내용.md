@@ -3,6 +3,8 @@
 
 ## 개선사항
 - [이벤트 기반 비동기 처리 및 수동 트랜잭션 제어 구조 도입](https://github.com/develup-psy/musinsa_server/wiki/%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%B2%98%EB%A6%AC-%EB%B0%8F-%EC%88%98%EB%8F%99-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%A0%9C%EC%96%B4-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85)
+- [아웃박스 패턴 구조 도입](https://github.com/develup-psy/musinsa_server/wiki/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4-%ED%8C%A8%ED%84%B4-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85)
+- 
 
 
 ## 트러블 슈팅
