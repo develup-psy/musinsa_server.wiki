@@ -97,11 +97,11 @@ Selector가 동시에 관리할 수 있는 최대 TCP 소켓 연결 수는 maxCo
 
 ### 가설 수립
 
-Tomcat의 maxConnections 기본값은 8192인 상황에서 180 VUser가 폴링 시나리오(4개 API 순차 호출)를 실행하면, 동시 연결이 급격히 누적됨. 
+Tomcat의 maxConnections 기본값은 8192인 상황에서 180 VUser가 폴링 시나리오(4개 API 순차 호출)를 실행하면, 동시 연결이 급격히 누적되었다고 판단했습니다. 
 
-특히 응답 지연이 발생하면 연결이 해제되지 않고 쌓이면서 8192개 한도에 도달했을 가능성이 높다고 판단. 
+특히 응답 지연이 발생하면 연결이 해제되지 않고 쌓이면서 8192개 한도에 도달했을 가능성이 높다고 판단했습니다. 
 
-정리하자면 다음과 같다. 
+정리하자면 다음과 같습니다. 
 
 <img width="554" height="477" alt="스크린샷 2025-12-15 오후 1 40 42" src="https://github.com/user-attachments/assets/ff1463de-e672-4243-a8cd-8405810a9418" />
 
@@ -112,17 +112,16 @@ Tomcat의 maxConnections 기본값은 8192인 상황에서 180 VUser가 폴링 �
 4. 클라이언트 입장에서는 TCP 연결이 수립되지 않은 상태로 계속 대기
 5. 결국 timeout 임계값에 도달하여 dial: i/o timeout 발생
 
-maxConnections를 10000으로 늘린 후, Selector가 더 많은 연결을 동시에 관리할 수 있게 되어 연결 지연 문제가 해결될 것이라고 판단.
+maxConnections를 10000으로 늘린 후, Selector가 더 많은 연결을 동시에 관리할 수 있게 되어 연결 지연 문제가 해결될 것이라고 판단했습니다.
 
 
 ### Tomcat 튜닝
-Tomcat의 maxConnections 값을 기본값 8192에서 10000으로 상향 조정함.
+Tomcat의 maxConnections 값을 기본값 8192에서 10000으로 상향 조정했습니다. 
 
 ```
 server:
   tomcat:
     max-connections: 10000
-    max-threads: 300
 ```
 
 ## 결과
@@ -138,7 +137,7 @@ server:
 | http_req_blocked (max) | 19,000ms | 커넥션 획득 불가 상태 |
 | http_req_connecting (max) | 19,020ms | TCP 연결 수립 불가 |
 
-서버가 TCP 연결을 수락할 수 없는 상태였으며, 리소스 부족이 아닌 **커넥션 레벨 병목**이 원인이었다.
+서버가 TCP 연결을 수락할 수 없는 상태였으며, 리소스 부족이 아닌 **커넥션 레벨 병목**이 원인이었습니다.
 
 ### 튜닝 후 결과
 <img width="346" height="203" alt="스크린샷 2025-11-28 오후 2 59 59" src="https://github.com/user-attachments/assets/d054e00d-76e2-4c9e-8713-62a8e7de2ea0" />
@@ -161,10 +160,10 @@ server:
 | http_req_duration (p90) | 155ms |
 | http_req_duration (p95) | 200ms |
 
-이전에 커넥션 대기로 인해 1~3초 이상 튀던 구간이 **정상적인 API 성능으로 완전히 회복**되었다.
+이전에 커넥션 대기로 인해 1~3초 이상 튀던 구간이 **정상적인 API 성능으로 완전히 회복**되었습니다. 
 
 ### 처리량 정상화
-<img width="173" height="136" alt="스크린샷 2025-11-28 오후 3 04 23" src="https://github.com/user-attachments/assets/a09539ba-d584-492c-b316-542f980b25fa" />
+<img width="346" height="272" alt="스크린샷 2025-11-28 오후 3 04 23" src="https://github.com/user-attachments/assets/a09539ba-d584-492c-b316-542f980b25fa" />
 
 
 | 지표 | 수치 |
@@ -172,13 +171,13 @@ server:
 | Requests per Second (avg) | 1.1K RPS |
 | Requests per Second (max) | 2.09K RPS |
 
-이전에는 backlog 문제로 처리량이 안정적으로 올라가지 못했으나, **180 VUser 부하에서도 처리량이 정상적으로 증가**하는 것을 확인했다.
+이전에는 backlog 문제로 처리량이 안정적으로 올라가지 못했으나, **180 VUser 부하에서도 처리량이 정상적으로 증가**하는 것을 확인했습니다. 
 
 ## 결론
 
-1. `dial: i/o timeout`은 서버 리소스 부족이 아닌 **Tomcat의 maxConnections 한도 도달**이 원인이었다.
-2. CPU, Memory, Disk I/O가 정상이어도 **TCP 연결 레벨에서 병목**이 발생할 수 있다.
-3. 부하 테스트 시 `http_req_connecting`, `http_req_blocked` 지표를 함께 모니터링하여 연결 수립 단계의 병목을 조기에 감지해야 한다.
+1. `dial: i/o timeout`은 서버 리소스 부족이 아닌 **Tomcat의 maxConnections 한도 도달**이 원인이 맞았습니다. 
+2. CPU, Memory, Disk I/O가 정상이어도 **TCP 연결 레벨에서 병목**이 발생할 수 있다는 것을 알게되었습니다. 
+3. 부하 테스트 시 `http_req_connecting`, `http_req_blocked` 지표를 함께 모니터링하여 연결 수립 단계의 병목을 조기에 감지해야 한다는 것을 이번에 확실하게 알게 되었습니다. 
 
 ## Reference
 - [Tomcat Configuration Reference - HTTP Connector](https://tomcat.apache.org/tomcat-9.0-doc/config/http.html)
