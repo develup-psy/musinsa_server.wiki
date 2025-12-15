@@ -186,6 +186,4 @@ connection refused 에러가 거의 완전히 해소되었습니다.
 
 - [syn_backlog와 somaxconn 파라미터](https://brunch.co.kr/@alden/6)
 - [리눅스 서버의 TCP 네트워크 성능을 결정짓는 커널 파라미터 이야기 - 1편](https://meetup.nhncloud.com/posts/53)
-- [Tomcat Configuration Reference - HTTP Connector](https://tomcat.apache.org/tomcat-9.0-doc/config/http.html)
-- [TCP SYN Queue and Accept Queue Overflow Explained](https://www.alibabacloud.com/blog/tcp-syn-queue-and-accept-queue-overflow-explained_599203)
 - [dial i/o timeout 원인 분석 및 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/Dial-I-O-Timeout-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
