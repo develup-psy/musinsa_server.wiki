@@ -181,4 +181,4 @@ server:
 
 ## Reference
 - [Tomcat Configuration Reference - HTTP Connector](https://tomcat.apache.org/tomcat-9.0-doc/config/http.html)
-- [TCP 연결 구조 학습 정리](https://example.com/tcp-connection-study)
+- [톰캣(Tomcat)의 구조와 동작 방식](https://mangkyu.tistory.com/422)
