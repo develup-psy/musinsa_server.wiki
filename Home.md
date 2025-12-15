@@ -9,6 +9,7 @@
 - [이벤트 기반 비동기 동기화를 통한 최종 일관성 모델 구조 도입](https://github.com/develup-psy/musinsa_server/wiki/%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%8F%99%EA%B8%B0%ED%99%94%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%B5%9C%EC%A2%85-%EC%9D%BC%EA%B4%80%EC%84%B1-%EB%AA%A8%EB%8D%B8-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85)
 - [HikariCP 튜닝 및 MySQL 서버와 커널 튜닝](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%ED%8A%9C%EB%8B%9D-%EB%B0%8F-MySQL-%EC%84%9C%EB%B2%84%EC%99%80-%EC%BB%A4%EB%84%90-%ED%8A%9C%EB%8B%9D/_edit)
 - [다단계 캐싱 조회 구조를 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%8B%A4%EB%8B%A8%EA%B3%84-%EC%BA%90%EC%8B%B1-%EC%A1%B0%ED%9A%8C-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
+- [스레드 덤프 분석을 통한 성능 개선(loadClass 모니터락 해결 및 RestTemplate 고정형 풀 사용)](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84-%EB%B6%84%EC%84%9D%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0(loadClass-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%9D%BD-%ED%95%B4%EA%B2%B0-%EB%B0%8F-RestTemplate-%EA%B3%A0%EC%A0%95%ED%98%95-%ED%92%80-%EC%82%AC%EC%9A%A9))
 - [Spring Security 최적화](https://github.com/develup-psy/musinsa_server/wiki/Spring-Security-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ## 트러블 슈팅
