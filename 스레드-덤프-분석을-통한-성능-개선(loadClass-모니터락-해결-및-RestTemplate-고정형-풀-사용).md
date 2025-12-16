@@ -98,13 +98,13 @@ public boolean validateToken(String token) {
 <img width="710" height="419.3" alt="스크린샷 2025-12-16 오후 12 54 36" src="https://github.com/user-attachments/assets/20ba3fe3-410e-4cbc-8461-98e79d74af25" />
 
 
-모든 요청 처리 스레드가 **단 하나의 TomcatEmbeddedWebappClassLoader**를 공유하면서 Lock 경합이 발생했고 동시 요청이 많을수록 Lock 대기 시간이 길어지고, CPU는 Lock 경합에 낭비되는 구조임을 확인할 수 있었습니다.
+모든 요청 처리 스레드가 **단 하나의 TomcatEmbeddedWebappClassLoader**를 공유하면서 Lock 경합이 발생했고 동시 요청이 많을수록 Lock 대기 시간이 길어지고, CPU는 Lock 경합에 낭비되는 구조라고 판단했습니다.
 
 ---
 
 ## 해결 방안 검토: JwtParser 재사용 가능 여부
 
-결국에는 문제의 원인이 매 요청마다 JwtParser 인스턴스를 생성하는 것이 문제였기 때문에 JwtParser를 재사용하면 문제가 해결된다고 판단했습니다.
+결국에는 제가 생각한 문제의 원인이 매 요청마다 JwtParser 인스턴스를 생성하는 것이 문제였기 때문에 JwtParser를 재사용하면 문제가 해결된다고 판단했습니다.
 
 따라서 해당 인스턴스를 재사용해도 되는지를 검토했습니다. 
 
