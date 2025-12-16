@@ -26,3 +26,4 @@
 - [모니터링 지표를 통한 스케일 업/아웃 기준 설정](https://github.com/develup-psy/musinsa_server/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%A7%80%ED%91%9C%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%8A%A4%EC%BC%80%EC%9D%BC-%EC%97%85-%EC%95%84%EC%9B%83-%EA%B8%B0%EC%A4%80-%EC%84%A4%EC%A0%95)
 
 ## 이론 정리
+- [HikariCP와 MySQL keepalive 학습내용 정리](https://github.com/develup-psy/musinsa_server/wiki/HikariCP%EC%99%80-MySQL-keepalive-%ED%95%99%EC%8A%B5%EB%82%B4%EC%9A%A9-%EC%A0%95%EB%A6%AC)
