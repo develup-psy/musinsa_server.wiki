@@ -120,7 +120,7 @@ HikariCP 메트릭을 확인한 결과, 커넥션 풀에 심각한 병목이 있
 
 왜 커넥션 풀이 제대로 동작하지 않는지 파악하기 위해 스레드 덤프를 분석했습니다.
 
-(스레드 덤프에 대한 학습 내용은 [[블로그 글](https://example.com/thread-dump-study)](https://example.com/thread-dump-study)을 참고)
+(스레드 덤프에 대한 학습 내용은 [스레드 덤프 분석 정리](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84-%EB%B6%84%EC%84%9D%EC%9C%BC%EB%A1%9C-%EC%84%B1%EB%8A%A5-%EB%B3%91%EB%AA%A9-%EC%B0%BE%EA%B8%B0)을 참고)
 
 ### 분석 결과
 
