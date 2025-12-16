@@ -211,7 +211,7 @@ SHOW VARIABLES LIKE 'max_connections';
 
 **Stale Connection 발생 추정 시나리오:**
 
-<img width="1057" height="529" alt="스크린샷 2025-12-15 오후 5 46 32" src="https://github.com/user-attachments/assets/a3ee447f-36bd-4fff-8dcd-b1f0f8177696" />
+<img width="704.6" height="352.6" alt="스크린샷 2025-12-15 오후 5 46 32" src="https://github.com/user-attachments/assets/a3ee447f-36bd-4fff-8dcd-b1f0f8177696" />
 
 1. HikariCP가 MySQL에 TCP 연결을 생성
 2. 시간이 지나면서 일부 연결이 네트워크 이슈 또는 MySQL 측에서 먼저 종료
@@ -234,7 +234,7 @@ SHOW VARIABLES LIKE 'max_connections';
 
 ## 해결: HikariCP와 MySQL 간 타이밍 동기화
 
-<img width="1057" height="213" alt="스크린샷 2025-12-15 오후 5 50 15" src="https://github.com/user-attachments/assets/9261bf99-2f2c-4896-904b-8fe1df9d3cc2" />
+<img width="704.6" height="142" alt="스크린샷 2025-12-15 오후 5 50 15" src="https://github.com/user-attachments/assets/9261bf99-2f2c-4896-904b-8fe1df9d3cc2" />
 
 
 ### MySQL 서버 OS 커널 튜닝
@@ -265,7 +265,7 @@ HikariCP keepalive-time < HikariCP max-lifetime < MySQL wait-timeout < tcp_keepa
 따라서 우선 MySQL의 연결 타임아웃과 추가적으로 max-connections 및 backlog 설정을 다음과 같이 했습니다. 
 
 ```yaml
-# docker-compose.yml 또는 my.cnf
+# docker-compose.yml
 command:
   - --character-set-server=utf8mb4
   - --collation-server=utf8mb4_unicode_ci
@@ -324,6 +324,8 @@ HikariCP keepalive-time (4분) < HikariCP max-lifetime (4.5분) < MySQL wait-tim
 
 ### HikariCP Connection Pool 지표 개선
 
+<img width="920" height="162" alt="스크린샷 2025-12-04 오후 2 16 30 (1)" src="https://github.com/user-attachments/assets/6b51bd91-2a55-4e7b-91f1-66298c57c6cc" />
+
 | 지표 | 튜닝 전 | 튜닝 후 |
 |------|---------|---------|
 | Active Connections (min) | - | 129 |
@@ -333,6 +335,8 @@ HikariCP keepalive-time (4분) < HikariCP max-lifetime (4.5분) < MySQL wait-tim
 커넥션 풀이 정상적으로 동작하여 Active 커넥션이 크게 증가했습니다.
 
 ### MySQL Connections 지표 개선
+
+<img width="617.3" height="200" alt="스크린샷 2025-12-04 오후 2 27 05 (2)" src="https://github.com/user-attachments/assets/5107e2b4-7a22-4738-be7a-9f741dc3f1c5" />
 
 | 지표 | 튜닝 전 | 튜닝 후 |
 |------|---------|---------|
@@ -344,17 +348,26 @@ MySQL 서버에서도 실제 연결 수가 크게 증가했습니다.
 
 ### 성능 지표 개선
 
-Stale Connection 문제가 해결되면서 커넥션 풀 병목이 사라졌고, 전체적인 응답 시간이 개선되었습니다.
+<img width="920" height="343" alt="스크린샷 2025-12-04 오후 2 21 51 (1)" src="https://github.com/user-attachments/assets/33215021-79fa-439a-a675-5f3971a295f3" />
+
+
+Stale Connection 문제가 해결되면서 커넥션 풀 병목이 사라졌고, 전체적인 응답 시간(p95)이 2.75배(1.54s -> 558.94ms)개선되었습니다.
+
+### Timed Waiting 스레드 개선
+
+<img width="523.5" height="387.5" alt="스크린샷 2025-12-04 오후 2 45 49" src="https://github.com/user-attachments/assets/3c2d119e-ba9d-427f-85f3-aee43dac3881" />
+
+그리고 기존에 TIMED_WAITING 상태였던 135개의 스레드가 RUNNABLE로 바뀐 모습도 확인할 수 있었습니다.
 
 ---
 
 ## 결론
 
 1. **http_req_waiting (TTFB)** 지표로 서버 자체의 처리 속도 병목을 파악할 수 있었습니다.
-2. **무작정 인프라 확장보다 현재 리소스 사용 분석이 우선**입니다. HikariCP 메트릭과 스레드 덤프 분석으로 실제 병목 지점을 찾았습니다.
-3. **Stale Connection 문제**는 HikariCP Pool Size만 늘린다고 해결되지 않습니다. MySQL과의 타이밍 동기화가 필요합니다.
-4. **핵심 원칙**: `HikariCP keepalive-time < HikariCP max-lifetime < MySQL wait-timeout`
-5. MySQL 서버도 일반 서버와 마찬가지로 **OS 커널 레벨의 TCP 설정**이 성능에 영향을 미칩니다.
+2. **무작정 인프라 확장보다 현재 리소스 사용 분석이 우선**이라는 것을 알게 되었습니다. HikariCP 메트릭과 스레드 덤프 분석으로 실제 병목 지점을 찾는 경험을 할 수 있었습니다. 
+3. **Stale Connection 문제**는 HikariCP Pool Size만 늘린다고 해결되지 않는다는 것을 알게 되었습니다. MySQL과의 타이밍 동기화가 필요하다는 것을 알게되었습니다. 
+4. **핵심 원칙!!**: `HikariCP keepalive-time < HikariCP max-lifetime < MySQL wait-timeout`
+5. MySQL 서버도 일반 서버와 마찬가지로 **OS 커널 레벨의 TCP 설정**이 성능에 영향을 미친다는 것을 알게 되었습니다.
 
 ---
 
