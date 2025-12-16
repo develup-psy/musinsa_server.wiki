@@ -348,7 +348,8 @@ MySQL 서버에서도 실제 연결 수가 크게 증가했습니다.
 
 ### 성능 지표 개선
 
-<img width="920" height="343" alt="스크린샷 2025-12-04 오후 2 21 51 (1)" src="https://github.com/user-attachments/assets/33215021-79fa-439a-a675-5f3971a295f3" />
+<img width="719.5" height="231.5" alt="스크린샷 2025-12-06 오후 6 45 19" src="https://github.com/user-attachments/assets/7747b413-3f8e-4fb7-b59f-475fed3db31c" />
+
 
 
 Stale Connection 문제가 해결되면서 커넥션 풀 병목이 사라졌고, 전체적인 응답 시간(p95)이 2.75배(1.54s -> 558.94ms)개선되었습니다.
