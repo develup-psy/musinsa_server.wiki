@@ -27,3 +27,4 @@
 
 ## 이론 정리
 - [HikariCP와 MySQL keepalive 학습내용 정리](https://github.com/develup-psy/musinsa_server/wiki/HikariCP%EC%99%80-MySQL-keepalive-%ED%95%99%EC%8A%B5%EB%82%B4%EC%9A%A9-%EC%A0%95%EB%A6%AC)
+- [스레드 덤프 분석 정리](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84-%EB%B6%84%EC%84%9D%EC%9C%BC%EB%A1%9C-%EC%84%B1%EB%8A%A5-%EB%B3%91%EB%AA%A9-%EC%B0%BE%EA%B8%B0)
