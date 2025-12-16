@@ -85,7 +85,7 @@ public boolean validateToken(String token) {
 
 저는 모든 API 요청마다 생성한 JWT Token에 대한 유효성을 확인하는 로직이 JWTAuthenticationFilter의 doFilterInternal 메서드 내부에 포함시키는 로직을 구현했었습니다. 
 
-이때 호출되는 JwtTokenProvider 인스턴스의 validateToken 메서드에서 `Jwts.parser()`를 매번 호출하면서 ClassLoader의 `loadClass`가 매 호출마다 사용되면서 Lock 경합에 의한 병목이었음을 확인할 수 있었습니다. 
+이때 호출되는 JwtTokenProvider 인스턴스의 validateToken 메서드에서 `Jwts.parser()`를 매번 호출하면서 ClassLoader의 `loadClass`가 매 호출마다 사용되는 구조였고, 이에 따라 Lock 경합에 의한 병목이었음을 확인할 수 있었습니다. 
 
 ---
 
@@ -98,13 +98,15 @@ public boolean validateToken(String token) {
 <img width="710" height="419.3" alt="스크린샷 2025-12-16 오후 12 54 36" src="https://github.com/user-attachments/assets/20ba3fe3-410e-4cbc-8461-98e79d74af25" />
 
 
-결국에는 모든 요청 처리 스레드가 **단 하나의 TomcatEmbeddedWebappClassLoader**를 공유하면서 위와 같은 시나리오에 따라 Lock 경합이 발생하는 구조이고 동시 요청이 많을수록 Lock 대기 시간이 길어지고, CPU는 Lock 경합에 낭비되는 구조이므로 개선이 필요하다는 것을 파악했습니다. 
+모든 요청 처리 스레드가 **단 하나의 TomcatEmbeddedWebappClassLoader**를 공유하면서 Lock 경합이 발생했고 동시 요청이 많을수록 Lock 대기 시간이 길어지고, CPU는 Lock 경합에 낭비되는 구조임을 확인할 수 있었습니다.
 
 ---
 
 ## 해결 방안 검토: JwtParser 재사용 가능 여부
 
-결국에는 문제의 원인이 매 요청마다 JwtParser 인스턴스를 생성하는 것이 문제이기 때문에 JwtParser를 재사용하면 문제가 해결된다고 판단했고 따라서 해당 인스턴스를 재사용해도 되는지를 검토했습니다. 
+결국에는 문제의 원인이 매 요청마다 JwtParser 인스턴스를 생성하는 것이 문제였기 때문에 JwtParser를 재사용하면 문제가 해결된다고 판단했습니다.
+
+따라서 해당 인스턴스를 재사용해도 되는지를 검토했습니다. 
 
 ### JwtParser 인스턴스 분석
 
@@ -177,7 +179,7 @@ public class JwtTokenProvider {
 
 결과적으로 JwtParser 인스턴스를 재사용한 후 모니터링 상 다른 지표에서는 큰 차이가 없었는데 이례적으로 **GC(Garbage Collection) Count가 감소**하는 것을 확인했습니다.
 
-왜 GC Count가 감소했던 것일까?
+그렇다면 도대체 왜 GC Count가 감소했던 것일까요?
 
 ### GC Count 감소 원인 분석
 
