@@ -11,7 +11,7 @@
 - 테스트 서버: EC2 m7i-flex.xlarge (4 Core / 16GB RAM)
 - 서버 구성: WAS, MySQL, Redis 단일 인스턴스 구성
 - 부하 테스트 도구: k6
-- 모니터링 도구: Grafana, Prometheus, HikariCP Metrics
+- 모니터링 도구: Grafana, Prometheus, Mysqld Exporter, Node Exporter
 
 **테스트 시나리오**
 - VUser 2100명으로 피크 테스트 시나리오(주문 생성 → 주문서 조회 → 결제 승인 → 주문 상세 조회)를 5분간 실행
