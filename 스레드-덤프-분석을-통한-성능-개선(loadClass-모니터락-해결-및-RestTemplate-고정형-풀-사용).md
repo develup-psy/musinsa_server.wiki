@@ -241,7 +241,8 @@ public class JwtTokenProvider {
 
 ## Reference
 
-- [jjwt GitHub - JwtParser](https://github.com/jwtk/jjwt)
-- [Tomcat GitHub - WebappClassLoaderBase.java(https://github.com/apache/tomcat/blob/main/java/org/apache/catalina/loader/WebappClassLoaderBase.java)
+- [Tomcat GitHub - WebappClassLoaderBase.java](https://github.com/apache/tomcat/blob/main/java/org/apache/catalina/loader/WebappClassLoaderBase.java)
 - [스레드 덤프 분석 정리](https://github.com/develup-psy/musinsa_server/wiki/TCP-IP-%EC%97%B0%EA%B2%B0-%EA%B5%AC%EC%A1%B0%EC%99%80-%ED%86%B0%EC%BA%A3(Tomcat)%EC%9D%98-%EB%8F%99%EC%9E%91-%EB%B0%A9%EC%8B%9D%EC%97%90-%EB%8C%80%ED%95%9C-%EB%AA%A8%EB%93%A0-%EA%B2%83)
+- [GC 정리](https://codingdreamtree.tistory.com/111)
+- [[10분 테코톡] 나는 GC를 모르고 개발했다.](https://howisitgo1ng.tistory.com/entry/10%EB%B6%84-%ED%85%8C%EC%BD%94%ED%86%A1-%EC%A0%95%EB%A6%AC-%EB%82%98%EB%8A%94-GCGarbage-Collection%EB%A5%BC-%EB%AA%A8%EB%A5%B4%EA%B3%A0-%EA%B0%9C%EB%B0%9C%ED%96%88%EB%8B%A4)
 
