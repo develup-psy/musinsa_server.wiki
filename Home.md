@@ -10,7 +10,7 @@
 - [HikariCP 튜닝 및 MySQL 서버와 커널 튜닝](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%ED%8A%9C%EB%8B%9D-%EB%B0%8F-MySQL-%EC%84%9C%EB%B2%84%EC%99%80-%EC%BB%A4%EB%84%90-%ED%8A%9C%EB%8B%9D)
 - [다단계 캐싱 조회 구조를 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%8B%A4%EB%8B%A8%EA%B3%84-%EC%BA%90%EC%8B%B1-%EC%A1%B0%ED%9A%8C-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
 - [JwtParser 인스턴스 재사용으로 ClassLoader Lock 병목 해결](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)
-- [외부 PG사 호출 시 사용한 RestTemplate 구현체 병목 분석 및 구조 개선](url)
+- [RestTemplate 커넥션 풀 적용으로 외부 API 호출 최적화](https://github.com/develup-psy/musinsa_server/wiki/RestTemplate-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EC%A0%81%EC%9A%A9%EC%9C%BC%EB%A1%9C-%EC%99%B8%EB%B6%80-API-%ED%98%B8%EC%B6%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
 - [Spring Security 최적화](https://github.com/develup-psy/musinsa_server/wiki/Spring-Security-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ## 트러블 슈팅
