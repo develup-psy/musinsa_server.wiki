@@ -56,7 +56,7 @@ WAS와 DB가 같은 EC2 내부에 있으므로 가장 문제가 있을 것이라
 ## 원인 탐색
 클라이언트와 서버 간의 TCP 연결 구조에 대해 전혀 모르고 있었기 때문에, 연결 구조 전반을 학습했습니다. 
 
-(상세 내용은 [블로그 글](https://example.com/tcp-connection-study)을 참고)
+(상세 내용은 [TCP/IP 연결 구조와 톰캣의 구조 정리](https://github.com/develup-psy/musinsa_server/wiki/TCP-IP-%EC%97%B0%EA%B2%B0-%EA%B5%AC%EC%A1%B0%EC%99%80-%ED%86%B0%EC%BA%A3(Tomcat)%EC%9D%98-%EB%8F%99%EC%9E%91-%EB%B0%A9%EC%8B%9D%EC%97%90-%EB%8C%80%ED%95%9C-%EB%AA%A8%EB%93%A0-%EA%B2%83)을 참고해 주세요)
 
 ### TCP 연결 수립 과정 분석
 TCP 3-Way Handshake 과정에서 커널은 두 개의 큐를 사용합니다. 
