@@ -11,7 +11,7 @@
 - [다단계 캐싱 조회 구조를 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%8B%A4%EB%8B%A8%EA%B3%84-%EC%BA%90%EC%8B%B1-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
 - [JwtParser 인스턴스 재사용으로 ClassLoader Lock 병목 해결](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)
 - [RestTemplate 커넥션 풀 적용으로 외부 API 호출 최적화](https://github.com/develup-psy/musinsa_server/wiki/RestTemplate-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EC%A0%81%EC%9A%A9%EC%9C%BC%EB%A1%9C-%EC%99%B8%EB%B6%80-API-%ED%98%B8%EC%B6%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
-- [Spring Security 최적화](https://github.com/develup-psy/musinsa_server/wiki/Spring-Security-%EC%B5%9C%EC%A0%81%ED%99%94)
+- [스레드 덤프에서 Spring Security 전체 호출 스택 분석 후 구조 개선(feat ObservationFilterChainDecorator 및 불필요한 Security 필터 비활성화)](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84%EC%97%90%EC%84%9C-Spring-Security-%EC%A0%84%EC%B2%B4-%ED%98%B8%EC%B6%9C-%EC%8A%A4%ED%83%9D-%EB%B6%84%EC%84%9D-%ED%9B%84-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0(feat-ObservationFilterChainDecorator-%EB%B0%8F-%EB%B6%88%ED%95%84%EC%9A%94%ED%95%9C-Security-%ED%95%84%ED%84%B0-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94))
 
 ## 트러블 슈팅
 - [Dial I/O Timeout 원인 분석 및 문제 해결 ](https://github.com/develup-psy/musinsa_server/wiki/Dial-I-O-Timeout-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
