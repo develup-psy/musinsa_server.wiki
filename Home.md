@@ -12,10 +12,10 @@
 - [스레드 덤프에서 Spring Security 전체 호출 스택 분석 후 구조 개선(feat ObservationFilterChainDecorator 및 불필요한 Security 필터 비활성화)](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84%EC%97%90%EC%84%9C-Spring-Security-%EC%A0%84%EC%B2%B4-%ED%98%B8%EC%B6%9C-%EC%8A%A4%ED%83%9D-%EB%B6%84%EC%84%9D-%ED%9B%84-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0(feat-ObservationFilterChainDecorator-%EB%B0%8F-%EB%B6%88%ED%95%84%EC%9A%94%ED%95%9C-Security-%ED%95%84%ED%84%B0-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94))
 
 ## 트러블 슈팅
+- [HikariCP 튜닝 및 MySQL 서버와 커널 튜닝(feat. 좀비 커넥션 FailOver한 경험)](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%ED%8A%9C%EB%8B%9D-%EB%B0%8F-MySQL-%EC%84%9C%EB%B2%84%EC%99%80-%EC%BB%A4%EB%84%90-%ED%8A%9C%EB%8B%9D(feat.-%EC%A2%80%EB%B9%84-%EC%BB%A4%EB%84%A5%EC%85%98-FailOver-%EA%B2%BD%ED%97%98))
 - [Dial I/O Timeout 원인 분석 및 문제 해결 ](https://github.com/develup-psy/musinsa_server/wiki/Dial-I-O-Timeout-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 - [커넥션 수신 실패 원인 분석 및 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/Connection-%EC%88%98%EC%8B%A0-%EC%8B%A4%ED%8C%A8-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 - [외부 PG사 호출 Rate Limit 구조 개선](url)
-- [HikariCP 튜닝 및 MySQL 서버와 커널 튜닝(feat. 좀비 커넥션 FailOver한 경험)](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%ED%8A%9C%EB%8B%9D-%EB%B0%8F-MySQL-%EC%84%9C%EB%B2%84%EC%99%80-%EC%BB%A4%EB%84%90-%ED%8A%9C%EB%8B%9D(feat.-%EC%A2%80%EB%B9%84-%EC%BB%A4%EB%84%A5%EC%85%98-FailOver-%EA%B2%BD%ED%97%98))
 
 
 ## 기타
