@@ -24,6 +24,7 @@
 - [진짜 DDD와 OOP를 고려한 MVP 개발](https://github.com/develup-psy/musinsa_server/wiki/%EC%A7%84%EC%A7%9C-DDD%EC%99%80-OOP%EB%A5%BC-%EA%B3%A0%EB%A0%A4%ED%95%9C-MVP-%EA%B0%9C%EB%B0%9C)
 - [유지보수성을 고려한 Strategy Factory 패턴을 통한 외부 PG사 호출](https://github.com/develup-psy/musinsa_server/wiki/%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98%EC%84%B1%EC%9D%84-%EA%B3%A0%EB%A0%A4%ED%95%9C-Strategy-Factory-%ED%8C%A8%ED%84%B4%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%99%B8%EB%B6%80-PG%EC%82%AC-%ED%98%B8%EC%B6%9C)
 - [모니터링 지표를 통한 스케일 업/아웃 기준 설정](https://github.com/develup-psy/musinsa_server/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%A7%80%ED%91%9C%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%8A%A4%EC%BC%80%EC%9D%BC-%EC%97%85-%EC%95%84%EC%9B%83-%EA%B8%B0%EC%A4%80-%EC%84%A4%EC%A0%95)
+- [PG사 호출을 가장 마지막에 해야 하는 이유에 대하여(결제 시스템 구축 여정기)](https://github.com/develup-psy/musinsa_server/wiki/PG%EC%82%AC-%ED%98%B8%EC%B6%9C%EC%9D%84-%EA%B0%80%EC%9E%A5-%EB%A7%88%EC%A7%80%EB%A7%89%EC%97%90-%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0%EC%97%90-%EB%8C%80%ED%95%98%EC%97%AC(%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95-%EC%97%AC%EC%A0%95%EA%B8%B0))
 
 ## 이론 정리
 - [HikariCP와 MySQL keepalive 학습내용 정리](https://github.com/develup-psy/musinsa_server/wiki/HikariCP%EC%99%80-MySQL-keepalive-%ED%95%99%EC%8A%B5%EB%82%B4%EC%9A%A9-%EC%A0%95%EB%A6%AC)
