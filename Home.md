@@ -3,7 +3,7 @@
 단순 기능 구현을 넘어 성능 병목과 장애 상황을 적극적으로 해결하고 개선한 경험들을 Wiki에 상세히 기록했습니다.
 
 ## 개선사항
-- [가상 스레드 도입을 통한 외부 PG사 호출 시 I/O Wait 병목 구조 개선](https://github.com/develup-psy/musinsa_server/wiki/%EA%B0%80%EC%83%81-%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EC%9D%84-%ED%86%B5%ED%95%9C-I-O-Wait-%EB%B3%91%EB%AA%A9-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
+- [가상 스레드 도입을 통한 외부 PG사 호출 시 I/O Wait 병목 구조 개선](가상 스레드 도입을 통한 외부 PG사 호출 I O Wait 병목 구조 개선)
 - [아웃박스 패턴 구조 도입](https://github.com/develup-psy/musinsa_server/wiki/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4-%ED%8C%A8%ED%84%B4-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85)
 - [멀티 분산락 적용을 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%A9%80%ED%8B%B0-%EB%B6%84%EC%82%B0%EB%9D%BD-%EC%A0%81%EC%9A%A9%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
 - [다단계 캐싱 조회 구조를 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%8B%A4%EB%8B%A8%EA%B3%84-%EC%BA%90%EC%8B%B1-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
