@@ -474,7 +474,7 @@ management:
 
 ## Reference
 
-- [[Spring Security Observability 공식 문서](https://docs.spring.io/spring-security/reference/servlet/integrations/observability.html)](https://docs.spring.io/spring-security/reference/servlet/integrations/observability.html)
-- [[Spring Boot Observability 설정](https://docs.spring.io/spring-boot/reference/actuator/observability.html)](https://docs.spring.io/spring-boot/reference/actuator/observability.html)
-- [[스레드 덤프 분석으로 성능 병목 찾기](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84-%EB%B6%84%EC%84%9D%EC%9C%BC%EB%A1%9C-%EC%84%B1%EB%8A%A5-%EB%B3%91%EB%AA%A9-%EC%B0%BE%EA%B8%B0)
-- [[JwtParser 인스턴스 재사용으로 ClassLoader Lock 병목 해결](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)
+- [Spring Security Observability 공식 문서](https://docs.spring.io/spring-security/reference/servlet/integrations/observability.html)
+- [Spring Boot Observability 설정](https://docs.spring.io/spring-boot/reference/actuator/observability.html)
+- [스레드 덤프 분석으로 성능 병목 찾기](https://github.com/develup-psy/musinsa_server/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8D%A4%ED%94%84-%EB%B6%84%EC%84%9D%EC%9C%BC%EB%A1%9C-%EC%84%B1%EB%8A%A5-%EB%B3%91%EB%AA%A9-%EC%B0%BE%EA%B8%B0)
+- [JwtParser 인스턴스 재사용으로 ClassLoader Lock 병목 해결](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)
