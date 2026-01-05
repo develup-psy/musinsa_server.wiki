@@ -1,6 +1,6 @@
 ## 들어가며
 
-피크 테스트 중 발생한 `connection refused` 에러의 원인을 분석하고, TCP Accept Queue 구조를 학습하여 문제를 해결한 과정을 정리하고자 합니다.
+동시 요청자 2100명 부하 테스트 중 발생한 `connection refused` 에러의 원인을 분석하고, TCP Accept Queue 구조를 학습하여 문제를 해결한 과정을 정리하고자 합니다.
 
 
 ## 문제 정의
