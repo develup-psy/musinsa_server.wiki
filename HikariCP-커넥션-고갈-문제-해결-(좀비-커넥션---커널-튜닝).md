@@ -1,6 +1,6 @@
 ## 들어가며
 
-피크 테스트에서 [connection refused 문제](https://github.com/develup-psy/musinsa_server/wiki/Connection-%EC%88%98%EC%8B%A0-%EC%8B%A4%ED%8C%A8-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)를 해결한 후에도 응답 시간이 목표치를 초과하는 문제가 있었습니다. 
+동시 요청자 2100명 부하 테스트 중 발생한[connection refused 문제](https://github.com/develup-psy/musinsa_server/wiki/Connection-%EC%88%98%EC%8B%A0-%EC%8B%A4%ED%8C%A8-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)를 해결한 후에도 응답 시간이 목표치를 초과하는 문제가 있었습니다. 
 
 서버 자체의 처리 속도가 느린 원인을 분석하고, HikariCP와 MySQL 서버 간의 연결 설정을 최적화하여 문제를 해결한 과정을 정리하고자 합니다.
 
