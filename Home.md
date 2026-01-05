@@ -4,7 +4,7 @@
 
 ## 개선사항
 - [가상 스레드 도입을 통한 외부 PG사 호출 시 I/O Wait 병목 구조 개선](https://github.com/develup-psy/musinsa_server/wiki/%EA%B0%80%EC%83%81-%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%99%B8%EB%B6%80-PG%EC%82%AC-%ED%98%B8%EC%B6%9C-I-O-Wait-%EB%B3%91%EB%AA%A9-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
-- [아웃박스 패턴 구조 도입](https://github.com/develup-psy/musinsa_server/wiki/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4-%ED%8C%A8%ED%84%B4-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85)
+- [결제 사용 경험 향상을 위한 아웃박스 패턴 구조 도입](https://github.com/develup-psy/musinsa_server/wiki/%EA%B2%B0%EC%A0%9C-%EC%82%AC%EC%9A%A9-%EA%B2%BD%ED%97%98-%ED%96%A5%EC%83%81%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4-%ED%8C%A8%ED%84%B4-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85)
 - [멀티 분산락 적용을 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%A9%80%ED%8B%B0-%EB%B6%84%EC%82%B0%EB%9D%BD-%EC%A0%81%EC%9A%A9%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
 - [다단계 캐싱 조회 구조를 통한 성능 개선](https://github.com/develup-psy/musinsa_server/wiki/%EB%8B%A4%EB%8B%A8%EA%B3%84-%EC%BA%90%EC%8B%B1-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
 - [JwtParser 인스턴스 재사용으로 ClassLoader Lock 병목 해결](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)
