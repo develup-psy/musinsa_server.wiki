@@ -37,7 +37,7 @@
 | http_req_receiving | 9.79ms | 정상 (응답 수신 빠름) |
 | **http_req_waiting** | **6.13s** | **비정상 (TTFB 매우 느림)** |
 
-***문제의 서버 응답 지표***
+###문제의 서버 응답 지표
 <img width="618" height="213" alt="스크린샷 2025-12-01 오후 1 28 37" src="https://github.com/user-attachments/assets/6ea8e8f4-4b26-4419-bab1-64b1de024637" />
 
 `http_req_waiting` (TTFB, Time To First Byte)이 p95 기준 6.13초로, **서버 자체의 응답 생성 시간이 병목**임을 파악했습니다.
