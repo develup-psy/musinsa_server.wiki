@@ -77,21 +77,28 @@ TCP 연결 문제를 서버 측 문제로 단정하기 전에, 다른 가능성�
 
 ### TCP 연결 수립 과정과 병목 지점
 
-```
-[클라이언트]                    [서버 - Linux]                [서버 - Tomcat]
-    │                               │                              │
-    │──── SYN ────────────────────→ │                              │
-    │                          SYN Queue                           │
-    │                               │                              │
-    │←─── SYN-ACK ────────────────  │                              │
-    │                               │                              │
-    │──── ACK ────────────────────→ │                              │
-    │                         Accept Queue                         │
-    │                               │                              │
-    │                               │ ───── accept() ────────────→ │
-    │                               │                        maxConnections
-    │                               │                              │
-    │←───────────────────── HTTP 응답 ─────────────────────────────│
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant OS as Linux
+    participant T as Tomcat
+
+    Note over C,T: TCP 3-Way Handshake
+    C->>OS: SYN
+    Note right of OS: SYN Queue
+    OS->>C: SYN-ACK
+    C->>OS: ACK
+    Note right of OS: Accept Queue
+    
+    OS->>T: accept()
+    Note right of T: maxConnections 체크
+    
+    alt < maxConnections
+        T->>C: HTTP 응답
+    else = maxConnections
+        Note right of T: accept() 중단
+        Note over C: Timeout
+    end
 ```
 
 학습 결과, TCP 연결 수립 단계에서 문제가 발생할 수 있는 지점을 **두 가지**로 좁힐 수 있었습니다:
@@ -142,7 +149,7 @@ Prometheus + Grafana로 Tomcat 연결 관련 지표를 확인했습니다.
 Tomcat의 `maxConnections` 기본값은 **8,192**입니다. 이 값에 정확히 도달한 것을 확인했습니다.
 
 2) SYN Retransmits (신규 연결 재시도)
-<img width="725" height="608" alt="스크린샷 2026-01-12 오후 7 48 44" src="https://github.com/user-attachments/assets/b5882194-f580-45ee-ba7f-bbb3027ff707" />
+<img width="362.5" height="304" alt="스크린샷 2026-01-12 오후 7 48 44" src="https://github.com/user-attachments/assets/b5882194-f580-45ee-ba7f-bbb3027ff707" />
 
 최대 **200 packets/s** 발생했음을 확인했습니다. 
 이는 클라이언트가 연결 요청(SYN)을 보냈으나 서버로부터 SYN-ACK를 받지 못해 재전송했음을 의미합니다. 
@@ -151,7 +158,7 @@ Tomcat의 `maxConnections` 기본값은 **8,192**입니다. 이 값에 정확히
 maxConnections가 포화되어 Tomcat이 `accept()`를 호출하지 않으므로, Accept Queue에서 대기 중인 연결이 처리되지 않고 있다는 것을 알 수 있습니다.
 
 3) Segment Retransmits (데이터 패킷 재전송)
-<img width="725" height="632" alt="스크린샷 2026-01-12 오후 7 48 54" src="https://github.com/user-attachments/assets/eda2ee84-b4f2-441e-afb4-492586ad8510" />
+<img width="362.5" height="316" alt="스크린샷 2026-01-12 오후 7 48 54" src="https://github.com/user-attachments/assets/eda2ee84-b4f2-441e-afb4-492586ad8510" />
 
 최대 **200 packets/s** 발생했음을 확인했습니다. 
 이는 이미 연결된 상태에서 데이터 패킷이 유실되어 재전송되었음을 의미합니다. 
@@ -160,7 +167,7 @@ maxConnections가 포화되어 Tomcat이 `accept()`를 호출하지 않으므로
 8,192개 연결이 유지되고 있으나, 서버가 과부하 상태로 데이터를 제때 처리하지 못해 TCP 레이어에서 패킷 유실로 처리했음을 확인했습니다. 
 
 3) TCP Timeout
-<img width="725" height="745" alt="스크린샷 2026-01-12 오후 7 50 22" src="https://github.com/user-attachments/assets/d76818f3-0490-4843-8fb5-f41418aaaf37" />
+<img width="362.5" height="372.5" alt="스크린샷 2026-01-12 오후 7 50 22" src="https://github.com/user-attachments/assets/d76818f3-0490-4843-8fb5-f41418aaaf37" />
 
 **결과**
 결과적으로 빈번한 재전송 시도가 결국 TCP Timeout으로 이어졌습니다. 
@@ -240,7 +247,8 @@ maxConnections를 상향하여 실패율은 낮아졌지만, **전체적인 성�
 | maxConnections 상향 | 10,000명 모두 연결 시도 | 모두에게 느린 응답 (수 초~수십 초) |
 | Fail-Fast | 2,000명 연결, 8,000명 즉시 거절 | 2,000명에게 빠른 응답 (0.1초), 나머지는 다른 서버로 재시도 가능 |
 
-### Fail-Fast 구현 방안
+## Fail-Fast 구현 방안
+
 
 Netflix의 Fail-Fast 전략을 적용하기 위해 다음과 같은 구현 방안을 검토했습니다:
 
