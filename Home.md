@@ -11,7 +11,7 @@
 
 ## 트러블 슈팅
 - [피크 테스트 중 TCP 커넥션 유실 문제 분석 및 해결](https://github.com/develup-psy/musinsa_server/wiki/%ED%94%BC%ED%81%AC-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-TCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EC%9C%A0%EC%8B%A4-%EB%AC%B8%EC%A0%9C-%EB%B6%84%EC%84%9D-%EB%B0%8F-%ED%95%B4%EA%B2%B0)
-- [분산 환경에서의 Rate Limiting 도입을 통한 외부 API 호출 안정화](url)
+- [Rate Limiting 도입을 통한 외부 API 호출 안정화](url)
 - [HikariCP 커넥션 고갈 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EA%B3%A0%EA%B0%88-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 
 ## 장애 극복 및 보안 강화
