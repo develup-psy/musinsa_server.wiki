@@ -10,8 +10,7 @@
 - [Spring Security 필터 체인 분석 및 불필요한 처리 제거](url)
 
 ## 트러블 슈팅
-- [TCP 커넥션 지연 원인 분석 및 해결(Dial I/O Timeout 문제)](https://github.com/develup-psy/musinsa_server/wiki/Dial-I-O-Timeout-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
-- [TCP 커넥션 거절 원인 분석 및 해결(Connection Refused 문제)](https://github.com/develup-psy/musinsa_server/wiki/Connection-%EC%88%98%EC%8B%A0-%EC%8B%A4%ED%8C%A8-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
+- [피크 테스트 중 TCP 커넥션 유실 문제 분석 및 해결](https://github.com/develup-psy/musinsa_server/wiki/%ED%94%BC%ED%81%AC-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-TCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EC%9C%A0%EC%8B%A4-%EB%AC%B8%EC%A0%9C-%EB%B6%84%EC%84%9D-%EB%B0%8F-%ED%95%B4%EA%B2%B0)
 - [HikariCP 커넥션 고갈 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EA%B3%A0%EA%B0%88-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 
 ## 기타
