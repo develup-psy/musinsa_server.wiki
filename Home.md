@@ -3,13 +3,16 @@
 단순 기능 구현을 넘어 성능 병목과 장애 상황을 적극적으로 해결하고 개선한 경험들을 Wiki에 상세히 기록했습니다.
 
 ## 성능 개선
-- [재고 차감 응답시간 20배 개선 (비관적 락 → 분산락 → Lua Script)](url)
+- [재고 차감 응답 시간 개선(비관적 락 → 분산락 → Lua Script)](url)
 - [외부 PG사 호출 I/O 병목 해결 (가상 스레드 + 커넥션 풀)](url)
 - [결제 실패 시 사용자 경험 향상을 위한 아웃박스 패턴 도입](url)
 - [주문 상품 조회 응답시간 단축을 위한 다단계 캐싱 구조 적용](url)
 - [Spring Security 필터 체인 분석 및 불필요한 처리 제거](url)
 
 ## 트러블 슈팅
+- [분산 환경에서의 Failover](url)
+- [서킷 브레이커 도입으로 시스템 장애 전파 문제 해결](url)
+- [외부 PG사 호출 시 RateLimiter 문제 해결](url)
 - [피크 테스트 중 TCP 커넥션 유실 문제 분석 및 해결](https://github.com/develup-psy/musinsa_server/wiki/%ED%94%BC%ED%81%AC-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-TCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EC%9C%A0%EC%8B%A4-%EB%AC%B8%EC%A0%9C-%EB%B6%84%EC%84%9D-%EB%B0%8F-%ED%95%B4%EA%B2%B0)
 - [HikariCP 커넥션 고갈 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EA%B3%A0%EA%B0%88-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 
