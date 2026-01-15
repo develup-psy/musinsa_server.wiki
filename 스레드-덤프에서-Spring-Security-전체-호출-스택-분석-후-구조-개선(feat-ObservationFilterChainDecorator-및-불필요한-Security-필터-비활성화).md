@@ -255,7 +255,6 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 | 지표 | JwtParser 재사용 후 | 필터 제거 후 | 변화 |
 |------|-------------------|-------------|------|
 | http_req_duration (p95) | 867.44ms | **630.64ms** | **-27.3%** |
-| RPS 평균 | 1,810 | 5,770 | +218% |
 
 <img width="784" height="341" alt="image (3)" src="https://github.com/user-attachments/assets/a9260e1d-5238-4d4d-9c20-b9cd3deaff89" />
 
@@ -363,7 +362,6 @@ management:
 | 지표 | 필터 제거 후 | Observability 비활성화 후 | 변화 |
 |------|-------------|-------------------------|------|
 | http_req_duration (p95) | 630.64ms | **551.77ms** | **-12.5%** |
-| RPS 평균 | 5,770 | 1,970 | - |
 
 성능은 기존 630.64ms에서 **551.77ms로 개선**된 것을 확인할 수 있었습니다.
 
