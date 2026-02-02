@@ -67,7 +67,7 @@ Spring Security Observability 공식 문서를 기반으로, 현재 제 WAS 애�
 
 ## 1단계: JwtParser 재사용 효과 확인
 
-이전에 [[JwtParser ClassLoader Lock 병목](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)을 스레드 덤프 분석을 통해 발견하고 JwtParser 재사용으로 해결한 적이 있습니다.
+이전에 [JwtParser ClassLoader Lock 병목](https://github.com/develup-psy/musinsa_server/wiki/JwtParser-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%9C%BC%EB%A1%9C-ClassLoader-Lock-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0)을 스레드 덤프 분석을 통해 발견하고 JwtParser 재사용으로 해결한 적이 있습니다.
 
 JwtParser 생성에 의한 모니터락 경합 문제 또한 제가 JWT 기반 인증 메커니즘에서 커스텀 필터로 추가한 JwtAuthenticationFilter 내부에 포함되는 문제이기 때문에 JwtParser 재사용에 의해 filterchain before가 개선되기를 기대했습니다. 
 
