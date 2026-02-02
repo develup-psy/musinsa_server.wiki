@@ -15,10 +15,9 @@
 - [HikariCP 커넥션 고갈 문제 해결](https://github.com/develup-psy/musinsa_server/wiki/HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EA%B3%A0%EA%B0%88-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 
 ## 장애 극복 및 보안 강화
-- [분산 WAS 환경의 회복탄력성을 위한 Fail Fast 및 Failover 자동화](url)
 - [서킷 브레이커 도입으로 시스템 장애 전파 문제 해결](url)
-- [SAST와 ASPM을 활용한 계층별 보안 강화 전략](url)
-- [데이터베이스 고가용성을 위한 Master-Slave 자동 Failover 구현](url)
+- [DB 장애 극복 전략](url)
+- [Redis 장애 극복 전략](url)
 
 ## 기타
 - [부하 테스트 목표 설정 및 상황에 맞는 EC2 인스턴스 선택 과정](https://github.com/develup-psy/musinsa_server/wiki/%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%AA%A9%ED%91%9C-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EC%83%81%ED%99%A9%EC%97%90-%EB%A7%9E%EB%8A%94-EC2-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%84%A0%ED%83%9D)
