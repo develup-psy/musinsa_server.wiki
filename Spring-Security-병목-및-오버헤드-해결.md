@@ -250,11 +250,11 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 
 ### 불필요한 필터 제거 후 결과
 
-<img width="784" height="356" alt="image (2)" src="https://github.com/user-attachments/assets/ec9eb64a-7e40-4b9b-bd89-c6c3827a4a2a" />
+동시 요청자 3500명 기준 주문-결제 시나리오에 대한 응답시간을 확인한 결과는 다음과 같습니다.
 
 | 지표 | JwtParser 재사용 후 | 필터 제거 후 | 변화 |
 |------|-------------------|-------------|------|
-| http_req_duration (p95) | 867.44ms | **630.64ms** | **-27.3%** |
+| http_req_duration (p95) | 5.43s | **4.83s ** | **11.42% 성능 개선** |
 
 <img width="784" height="341" alt="image (3)" src="https://github.com/user-attachments/assets/a9260e1d-5238-4d4d-9c20-b9cd3deaff89" />
 
@@ -361,9 +361,7 @@ management:
 
 | 지표 | 필터 제거 후 | Observability 비활성화 후 | 변화 |
 |------|-------------|-------------------------|------|
-| http_req_duration (p95) | 630.64ms | **551.77ms** | **-12.5%** |
-
-성능은 기존 630.64ms에서 **551.77ms로 개선**된 것을 확인할 수 있었습니다.
+| http_req_duration (p95) | 4.83s | **4.21s** | **12.84% 성능 개선%** |
 
 ### 트레이드오프: Jaeger에서 Security 정보 손실
 
@@ -420,9 +418,11 @@ management:
 
 | 단계 | http_req_duration (p95) | 개선율 |
 |------|------------------------|--------|
-| JwtParser 재사용 후 | 867.44ms | (기준) |
-| 불필요한 필터 제거 | 630.64ms | -27.3% |
-| **Observability 비활성화** | **551.77ms** | **-36.4%** |
+| 최적화 전 | 6.13s | (기준) |
+| JwtParser 재사용 후 | 5.43s | **11.42% 개선** |
+| 불필요한 필터 제거 | 4.83s | **11.05% 개선**  |
+| **Observability 비활성화** | **4.21s** | **12.84%** |
+| 최종 | **4.21s** | **31.32% 개선** |
 
 ### Security FilterChain 최적화 효과
 
