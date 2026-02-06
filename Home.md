@@ -5,7 +5,7 @@
 ## 성능 개선
 - [재고 차감 응답 시간 개선(DB락 → 분산락 → Lua Script)](url)
 - [가상스레드 도입을 통한 스레드 점유 문제 해결](url)
-- [주문 상품 조회 응답시간 단축을 위한 다단계 캐싱 구조 적용](https://github.com/develup-psy/musinsa_server/wiki/%EB%8B%A4%EB%8B%A8%EA%B3%84-%EC%BA%90%EC%8B%B1-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
+- [관리자용 주문 검색 쿼리 성능 개선]()
 - [Spring Security 필터 체인 분석 및 불필요한 처리 제거](https://github.com/develup-psy/musinsa_server/wiki/Spring-Security-%EB%B3%91%EB%AA%A9-%EB%B0%8F-%EC%98%A4%EB%B2%84%ED%97%A4%EB%93%9C-%ED%95%B4%EA%B2%B0)
 
 ## 트러블 슈팅
